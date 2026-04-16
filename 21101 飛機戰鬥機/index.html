@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飛機戰鬥遊戲</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>飛機戰鬥遊戲</h1>
+    <p>移動滑鼠控制飛機，按下<kbd>空白鍵</kbd>發射子彈！</p>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+    <div id="pause-menu" class="hidden">
+        <h2>遊戲暫停</h2>
+        <button id="resumeButton">繼續遊戲</button>
+        <button id="restartGameButton">重新開始</button>
+        <button id="shopButton">商店</button>
+    </div>
+
+    <div id="shop-menu" class="hidden">
+        <h2>武器商店</h2>
+        <div id="weapon-list">
+            <!-- 武器列表將由 JavaScript 動態生成 -->
+        </div>
+        <button id="closeShopButton">返回遊戲</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

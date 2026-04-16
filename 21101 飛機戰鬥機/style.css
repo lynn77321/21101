@@ -1,0 +1,253 @@
+body {
+    /* 深色背景 */
+    background-color: #0a0a1a; /* 更深的藍黑色 */
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    
+    /* 星空效果 */
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 80px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 150px 120px, #ddd, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 60px 100px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 120px 20px, #eee, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 200px 180px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 250px 50px, #ddd, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 300px 150px, #eee, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 350px 90px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 400px 200px, #ddd, rgba(0,0,0,0));
+    background-repeat: repeat; /* 讓星空重複填滿 */
+    background-size: 400px 400px; /* 星空圖案的大小 */
+}
+
+h1 {
+    color: #4d94ff;
+}
+
+canvas {
+    background-color: #000000;
+    border: 2px solid #4d94ff;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(77, 148, 255, 0.5);
+}
+
+p {
+    font-size: 1.1em;
+}
+
+kbd {
+    background-color: #333;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-family: monospace;
+    font-size: 1em;
+}
+
+/* Pause Menu Styles */
+#pause-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent dark background */
+    padding: 40px;
+    border-radius: 10px;
+    border: 2px solid #4d94ff;
+    box-shadow: 0 0 20px rgba(77, 148, 255, 0.7);
+    z-index: 100; /* Ensure it's on top of other elements */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+#pause-menu h2 {
+    color: #4d94ff;
+    margin-top: 0;
+    font-size: 2em;
+}
+
+#pause-menu button {
+    background-color: #4d94ff;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    width: 200px; /* Fixed width for buttons */
+}
+
+#pause-menu button:hover {
+    background-color: #6aabff;
+    transform: translateY(-2px);
+}
+
+#pause-menu button:active {
+    transform: translateY(0);
+}
+
+/* Utility class to hide elements */
+.hidden {
+    display: none !important;
+}
+
+/* Shop Menu Styles */
+#shop-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.9); /* 更深的背景 */
+    padding: 40px;
+    border-radius: 10px;
+    border: 2px solid #ffdd00; /* 商店邊框使用金色 */
+    box-shadow: 0 0 20px rgba(255, 221, 0, 0.7);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    width: 400px; /* 固定寬度 */
+    max-height: 80%; /* 最大高度 */
+    overflow-y: auto; /* 超出部分滾動 */
+}
+
+#shop-menu h2 {
+    color: #ffdd00; /* 商店標題使用金色 */
+    margin-top: 0;
+    font-size: 2em;
+}
+
+#weapon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.weapon-item {
+    background-color: rgba(50, 50, 50, 0.7);
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #666;
+}
+
+.weapon-item.owned {
+    border-color: #4d94ff; /* 已擁有武器的邊框 */
+    box-shadow: 0 0 8px rgba(77, 148, 255, 0.5);
+}
+
+.weapon-info {
+    text-align: left;
+    flex-grow: 1;
+}
+
+.weapon-info h3 {
+    margin: 0 0 5px 0;
+    color: #ffdd00;
+    font-size: 1.3em;
+}
+
+.weapon-info p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+.weapon-price {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #00ff00; /* 價格使用綠色 */
+    margin-left: 20px;
+}
+
+.buy-button {
+    background-color: #00cc00; /* 購買按鈕使用綠色 */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-left: 15px;
+}
+
+.buy-button:hover:not(:disabled) {
+    background-color: #00e600;
+    transform: translateY(-2px);
+}
+
+.buy-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.buy-button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#closeShopButton {
+    background-color: #4d94ff;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    width: 200px;
+    margin-top: 20px;
+}
+
+#closeShopButton:hover {
+    background-color: #6aabff;
+    transform: translateY(-2px);
+}
+
+#closeShopButton:active {
+    transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+    canvas {
+        width: 95%;
+        height: auto;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    p {
+        font-size: 1em;
+    }
+    #pause-menu, #shop-menu {
+        padding: 20px;
+        width: 80%;
+    }
+    #pause-menu button, #closeShopButton {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+    .weapon-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .weapon-price, .buy-button {
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+    }
+}
